@@ -409,7 +409,7 @@ def _copy_log(input_dir: str, target_dir: str, asset_name: str, tag_name: str) -
         )
         _LOGGER.debug(f"Log copied to: {target_dir}")
     else:
-        _LOGGER.warning(f"Log not found: {log_path}")
+        _LOGGER.debug(f"Log not found: {log_path} (expected for pulled assets)")
 
 
 def _copy_asset_dir(input_dir: str, target_dir: str) -> None:
@@ -474,7 +474,7 @@ def _copy_recipe(
         run("cp " + recipe_path + " " + target_dir, shell=True)
         _LOGGER.debug(f"Recipe copied to: {target_dir}")
     else:
-        _LOGGER.warning(f"Recipe not found: {recipe_path}")
+        _LOGGER.debug(f"Recipe not found: {recipe_path} (expected for pulled assets)")
 
 
 def _remove_archive(
